@@ -361,60 +361,6 @@
       box-shadow: 0 6px 14px rgba(0, 122, 255, 0.25);
     }
 
-    .role-toggle {
-      display: inline-flex;
-      padding: 3px;
-      background: rgba(16, 24, 40, 0.05);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      gap: 2px;
-    }
-
-    body.dark .role-toggle {
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .role-btn {
-      padding: 9px 13px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 650;
-      color: var(--muted);
-      background: transparent;
-      white-space: nowrap;
-    }
-
-    .role-btn.active {
-      color: #fff;
-      background: linear-gradient(180deg, #2387ff 0%, #0074eb 100%);
-      box-shadow: 0 6px 14px rgba(0, 122, 255, 0.25);
-    }
-
-    /* Citizen/Farmer mode: hide analyst-only tooling and raw numbers.
-       See setRoleMode() in the script for the JS half of this (view
-       redirect if the user was on a now-hidden analyst-only tab). */
-
-    body.citizen-mode #nav button[data-view="reports"],
-    body.citizen-mode #nav button[data-view="detectionspeed"] {
-      display: none;
-    }
-
-    body.citizen-mode .table th:nth-child(4),
-    body.citizen-mode .table td.trend-cell {
-      display: none;
-    }
-
-    body.citizen-mode .badge-health {
-      display: none;
-    }
-
-    body.citizen-mode #kpiAvgChangeDelta,
-    body.citizen-mode #trendConfidence,
-    body.citizen-mode #dwlrMae,
-    body.citizen-mode #dwlrRmse {
-      display: none;
-    }
-
     .note {
       display: flex;
       align-items: center;
@@ -1808,10 +1754,6 @@
         </div>
 
         <div class="actions">
-          <div class="role-toggle" id="roleToggle">
-            <button type="button" class="role-btn" data-role="citizen">Citizen / Farmer</button>
-            <button type="button" class="role-btn active" data-role="analyst">Analyst / Official</button>
-          </div>
           <button class="btn" id="theme">Appearance</button>
           <button class="btn primary">Sign in</button>
         </div>
@@ -2511,11 +2453,8 @@
       const primary = statusInfo[station.primaryStatus] || statusInfo.unknown;
       const gw = gwStatusInfo[station.gwStatus] || gwStatusInfo.unknown;
       const health = healthInfo[station.healthStatus] || healthInfo.normal;
-      const citizen = document.body.classList.contains("citizen-mode");
 
-      const body = citizen
-        ? `${station.station}, ${station.district} · Status: ${primary[0]} · Last checked ${station.date}.`
-        : station.healthStatus === "offline"
+      const body = station.healthStatus === "offline"
         ? `${station.station} · ${station.district}, ${station.state} · Last reading ${station.date} (${station.level.toFixed(2)} m bgl) · CGWB category: ${gw[0]} · Sensor health: ${health[0]} · Basin: ${station.basin || "—"} · Type: ${station.stationType === "dwlr" ? "DWLR (high-frequency)" : "Manual (periodic)"}.`
         : `${station.station} · ${station.district}, ${station.state} · Level: ${station.level.toFixed(2)} m bgl · Trend: ${station.trend > 0 ? "+" : ""}${station.trend.toFixed(2)} m/yr · CGWB category: ${gw[0]} · Sensor health: ${health[0]} · Reading date: ${station.date} · Type: ${station.stationType === "dwlr" ? "DWLR (high-frequency)" : "Manual (periodic)"}.`;
 
@@ -4202,30 +4141,6 @@
     /*
       Appearance toggle
     */
-
-    /*
-      Citizen/Farmer vs Analyst/Official role toggle. Same mechanism as
-      the dark-mode toggle below (a body class), so it survives
-      goToView() calls automatically without extra state-persistence
-      code. Default is Analyst — behavior is unchanged unless the user
-      explicitly switches.
-    */
-
-    document.getElementById("roleToggle").addEventListener("click", event => {
-      const btn = event.target.closest(".role-btn");
-      if (!btn) return;
-      const role = btn.dataset.role;
-
-      document.querySelectorAll("#roleToggle .role-btn").forEach(b => b.classList.toggle("active", b.dataset.role === role));
-      document.body.classList.toggle("citizen-mode", role === "citizen");
-
-      // Reports and Detection Speed are analyst-only tooling — if the
-      // user is currently on one of those when switching to citizen
-      // mode, send them somewhere still visible.
-      if (role === "citizen" && (currentView === "reports" || currentView === "detectionspeed")) {
-        goToView("overview");
-      }
-    });
 
     document.getElementById("theme").addEventListener("click", () => {
       document.body.classList.toggle("dark");
