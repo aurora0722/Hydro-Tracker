@@ -193,6 +193,17 @@
       margin-top: 9px;
     }
 
+    .nav-secondary {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .nav-secondary button {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
     .nav button {
       display: flex;
       align-items: center;
@@ -330,6 +341,18 @@
     .btn.small {
       padding: 8px 11px;
       font-size: 12px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 16px;
+      line-height: 1;
     }
 
     .mode-toggle {
@@ -1249,6 +1272,252 @@
       opacity: 0.85;
     }
 
+    /* Station action menu (View Live Graph / Historical Data / Future
+       Predictions) — a small floating card near wherever the station
+       was clicked (a map marker or a District List row). */
+
+    .station-menu {
+      position: fixed;
+      z-index: 60;
+      width: 220px;
+      padding: 8px;
+      background: var(--card);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .station-menu.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .station-menu-title {
+      padding: 8px 10px 6px;
+      font-size: 12.5px;
+      font-weight: 720;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 4px;
+    }
+
+    .station-menu button {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 9px;
+      color: var(--ink-soft);
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 620;
+      text-align: left;
+    }
+
+    .station-menu button:hover {
+      background: rgba(0, 122, 255, 0.08);
+      color: var(--blue);
+    }
+
+    /* Modal (Live Graph / Historical Data / Future Predictions content) */
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(10, 16, 26, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      position: relative;
+      width: min(640px, 100%);
+      max-height: min(560px, 90vh);
+      overflow-y: auto;
+      padding: 22px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(16, 24, 40, 0.06);
+      color: var(--ink-soft);
+      font-size: 16px;
+    }
+
+    body.dark .modal-close {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .modal-box h3 {
+      margin: 0 26px 4px 0;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-box .sub {
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+
+    .modal-chart {
+      position: relative;
+      height: 260px;
+      margin-bottom: 8px;
+    }
+
+    .modal-table-wrap {
+      max-height: 320px;
+      overflow-y: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .modal-table-wrap table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .modal-table-wrap th {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      text-align: left;
+      padding: 8px 12px;
+      color: var(--muted);
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal-table-wrap td {
+      padding: 7px 12px;
+      color: var(--ink-soft);
+      border-bottom: 1px solid rgba(16, 24, 40, 0.05);
+    }
+
+    .modal-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 30px 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .modal-placeholder .glyph {
+      font-size: 30px;
+    }
+
+    /* District List */
+
+    .dl-filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .dl-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Data Pipeline */
+
+    .pipeline-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pipeline-step {
+      display: flex;
+      gap: 16px;
+      padding: 16px 4px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .pipeline-step:last-child {
+      border-bottom: 0;
+    }
+
+    .pipeline-step .num {
+      flex: none;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(0, 122, 255, 0.1);
+      color: var(--blue);
+      font-size: 12.5px;
+      font-weight: 760;
+    }
+
+    .pipeline-step h4 {
+      margin: 0 0 4px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .pipeline-step code {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(16, 24, 40, 0.06);
+      color: var(--ink-soft);
+    }
+
+    body.dark .pipeline-step code {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .pipeline-step p {
+      margin: 6px 0 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
     /* Toast */
 
     .toast {
@@ -1712,6 +1981,11 @@
           <span class="nav-label" data-i18n="nav.map">Explore Map</span>
         </button>
 
+        <button data-view="districtlist">
+          <span class="nav-icon">☰</span>
+          <span class="nav-label" data-i18n="nav.districtlist">District List</span>
+        </button>
+
         <button data-view="trends">
           <span class="nav-icon">⌁</span>
           <span class="nav-label" data-i18n="nav.trends">Trends & Forecasts</span>
@@ -1738,6 +2012,13 @@
         </button>
       </nav>
 
+      <nav class="nav nav-secondary">
+        <button data-view="pipeline">
+          <span class="nav-icon">🛠</span>
+          <span class="nav-label" data-i18n="nav.pipeline">Data Pipeline</span>
+        </button>
+      </nav>
+
       <div class="side-footer">
         <b data-i18n="footer.title">Public demo mode</b><br />
         <span data-i18n="footer.body">Showing real CGWB groundwater level readings (2013–2023).</span>
@@ -1754,7 +2035,7 @@
         </div>
 
         <div class="actions">
-          <button class="btn" id="theme">Appearance</button>
+          <button class="btn icon-btn" id="theme" title="Toggle appearance" aria-label="Toggle appearance">☀️</button>
           <button class="btn primary">Sign in</button>
         </div>
       </header>
@@ -1941,6 +2222,54 @@
             <div class="station-picks" id="explorePicks"></div>
           </article>
         </div>
+      </section>
+
+      <!-- DISTRICT LIST -->
+      <section class="view" id="view-districtlist">
+        <article class="card section" style="margin-top:17px">
+          <div class="section-head">
+            <div>
+              <h2>District Sensor Directory</h2>
+              <div class="sub">Filter and browse all sensor telemetry data in a clean list format</div>
+            </div>
+          </div>
+
+          <div class="dl-filters">
+            <select class="select" id="dlStateFilter"><option value="all">All States</option></select>
+            <select class="select" id="dlDistrictFilter"><option value="all">All Districts</option></select>
+            <select class="select" id="dlStatusFilter">
+              <option value="all">All Statuses</option>
+              <option value="healthy">Healthy</option>
+              <option value="watch">Watch</option>
+              <option value="critical">Critical</option>
+              <option value="offline">Offline</option>
+            </select>
+          </div>
+
+          <div style="overflow-x:auto">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Station ID</th>
+                  <th>Location</th>
+                  <th>Level (m)</th>
+                  <th>Trend</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="districtListRows"></tbody>
+            </table>
+          </div>
+
+          <div class="dl-pagination">
+            <span class="sub" id="dlPageInfo"></span>
+            <div style="display:flex;gap:8px">
+              <button class="btn small" id="dlPrevPage" type="button">Previous</button>
+              <button class="btn small" id="dlNextPage" type="button">Next</button>
+            </div>
+          </div>
+        </article>
       </section>
 
       <!-- TRENDS -->
@@ -2197,10 +2526,38 @@
           <button class="btn primary" data-goto="overview">Back to Overview</button>
         </article>
       </section>
+
+      <!-- DATA PIPELINE -->
+      <section class="view" id="view-pipeline">
+        <article class="card section" style="margin-top:17px">
+          <div class="section-head">
+            <div>
+              <h2>How the numbers get here</h2>
+              <div class="sub">Every stage below runs on the real CGWB dataset (23,979 stations, 2013–2023) — this isn't a mock pipeline diagram</div>
+            </div>
+          </div>
+
+          <div class="pipeline-steps" id="pipelineSteps"></div>
+        </article>
+      </section>
     </main>
   </div>
 
   <div class="toast" id="toast"></div>
+
+  <div class="station-menu" id="stationMenu">
+    <div class="station-menu-title" id="stationMenuTitle"></div>
+    <button type="button" data-action="graph">📊 View Live Graph</button>
+    <button type="button" data-action="history">📄 Historical Data</button>
+    <button type="button" data-action="forecast">🔮 Future Predictions</button>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box" id="modalBox">
+      <button type="button" class="modal-close" id="modalClose">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
 
   <div class="lang-widget">
     <div class="lang-panel" id="langPanel">
@@ -2306,7 +2663,7 @@
       return PRIMARY_STATUS_MAP[gwStatus] || "unknown";
     }
 
-    // [id, station, district, state, lat, lon, level, trend, date, gw_status, basin, station_type, health_status]
+    // [id, station, district, state, lat, lon, level, trend, date, gw_status, basin, station_type, health_status, short_code]
     const RAW_STATIONS = JSON.parse(document.getElementById("station-data").textContent);
     const STATE_SERIES = JSON.parse(document.getElementById("state-series-data").textContent);
     const NATIONAL_SERIES = JSON.parse(document.getElementById("national-series-data").textContent);
@@ -2314,6 +2671,7 @@
     const DETECTION_SPEED = JSON.parse(document.getElementById("detection-speed-data").textContent);
     const ALERT_EXAMPLE = JSON.parse(document.getElementById("alert-example-data").textContent);
     const STATE_FORECASTS = JSON.parse(document.getElementById("state-forecast-data").textContent);
+    const STATION_HISTORY = JSON.parse(document.getElementById("station-history-data").textContent);
     const NATIONAL_FORECAST_KEY = "India (National)";
 
     const LATEST_READING_DATE = RAW_STATIONS.reduce((max, r) => (r[8] > max ? r[8] : max), "0000");
@@ -2335,6 +2693,7 @@
         basin: r[10],
         stationType: r[11],
         healthStatus,
+        shortCode: r[13],
         primaryStatus: derivePrimaryStatus(gwStatus, healthStatus)
       };
     });
@@ -2449,16 +2808,194 @@
       showToast._t = setTimeout(() => toast.classList.remove("show"), 4200);
     }
 
-    function showStation(station) {
-      const primary = statusInfo[station.primaryStatus] || statusInfo.unknown;
-      const gw = gwStatusInfo[station.gwStatus] || gwStatusInfo.unknown;
-      const health = healthInfo[station.healthStatus] || healthInfo.normal;
+    /*
+      Station action menu — a small floating card near wherever the
+      station was clicked (map marker or District List row), offering
+      View Live Graph / Historical Data / Future Predictions. Replaces
+      the older single-toast popup with something that actually lets
+      you drill into a station's real data.
+    */
 
-      const body = station.healthStatus === "offline"
-        ? `${station.station} · ${station.district}, ${station.state} · Last reading ${station.date} (${station.level.toFixed(2)} m bgl) · CGWB category: ${gw[0]} · Sensor health: ${health[0]} · Basin: ${station.basin || "—"} · Type: ${station.stationType === "dwlr" ? "DWLR (high-frequency)" : "Manual (periodic)"}.`
-        : `${station.station} · ${station.district}, ${station.state} · Level: ${station.level.toFixed(2)} m bgl · Trend: ${station.trend > 0 ? "+" : ""}${station.trend.toFixed(2)} m/yr · CGWB category: ${gw[0]} · Sensor health: ${health[0]} · Reading date: ${station.date} · Type: ${station.stationType === "dwlr" ? "DWLR (high-frequency)" : "Manual (periodic)"}.`;
+    let menuStation = null;
+    let modalChart = null;
 
-      showToast(`${station.station} · ${primary[0]}`, body);
+    function openStationMenu(station, event) {
+      event.stopPropagation();
+      menuStation = station;
+
+      const menu = document.getElementById("stationMenu");
+      document.getElementById("stationMenuTitle").textContent = `${station.station} (${station.shortCode})`;
+
+      const x = Math.min(event.clientX, window.innerWidth - 236);
+      const y = Math.min(event.clientY, window.innerHeight - 170);
+      menu.style.left = `${Math.max(8, x)}px`;
+      menu.style.top = `${Math.max(8, y)}px`;
+      menu.classList.add("show");
+    }
+
+    function closeStationMenu() {
+      document.getElementById("stationMenu").classList.remove("show");
+    }
+
+    document.addEventListener("click", event => {
+      const menu = document.getElementById("stationMenu");
+      if (!menu.contains(event.target)) closeStationMenu();
+    });
+
+    document.querySelectorAll("#stationMenu button[data-action]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!menuStation) return;
+        const station = menuStation;
+        closeStationMenu();
+        if (btn.dataset.action === "graph") openLiveGraphModal(station);
+        else if (btn.dataset.action === "history") openHistoricalDataModal(station);
+        else if (btn.dataset.action === "forecast") openFuturePredictionsModal(station);
+      });
+    });
+
+    /*
+      Modal (Live Graph / Historical Data / Future Predictions content)
+    */
+
+    function openModal(html) {
+      document.getElementById("modalContent").innerHTML = html;
+      document.getElementById("modalOverlay").classList.add("show");
+    }
+
+    function closeModal() {
+      document.getElementById("modalOverlay").classList.remove("show");
+      if (modalChart) {
+        modalChart.destroy();
+        modalChart = null;
+      }
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    document.getElementById("modalOverlay").addEventListener("click", event => {
+      if (event.target.id === "modalOverlay") closeModal();
+    });
+
+    function stationTypeLabel(station) {
+      return station.stationType === "dwlr" ? "DWLR (near-daily)" : "Manual (periodic)";
+    }
+
+    function openLiveGraphModal(station) {
+      const hist = STATION_HISTORY[station.id] || { dates: [], levels: [] };
+
+      openModal(`
+        <h3>${station.station}</h3>
+        <div class="sub">${station.district}, ${station.state} · ${station.shortCode} · ${stationTypeLabel(station)} · ${hist.dates.length.toLocaleString("en-IN")} sensor-approved readings</div>
+        <div class="modal-chart"><canvas id="modalChartCanvas"></canvas></div>
+      `);
+
+      if (!hist.dates.length) {
+        document.querySelector(".modal-chart").innerHTML =
+          '<div class="modal-placeholder"><div class="glyph">📉</div>No sensor-health-approved readings available for this station.</div>';
+        return;
+      }
+
+      modalChart = new Chart(document.getElementById("modalChartCanvas"), {
+        type: "line",
+        data: {
+          labels: hist.dates,
+          datasets: [
+            {
+              label: "Level (m bgl)",
+              data: hist.levels,
+              borderColor: "#007aff",
+              backgroundColor: "rgba(0, 122, 255, 0.08)",
+              fill: true,
+              tension: 0.2,
+              pointRadius: hist.dates.length > 150 ? 0 : 2,
+              borderWidth: 2
+            }
+          ]
+        },
+        options: baseLineOptions()
+      });
+    }
+
+    function openHistoricalDataModal(station) {
+      const hist = STATION_HISTORY[station.id] || { dates: [], levels: [] };
+      const rows = hist.dates
+        .map((d, i) => [d, hist.levels[i]])
+        .reverse()
+        .map(([d, l]) => `<tr><td>${d}</td><td>${l.toFixed(2)} m</td></tr>`)
+        .join("");
+
+      openModal(`
+        <h3>${station.station}</h3>
+        <div class="sub">${station.district}, ${station.state} · ${station.shortCode} · ${hist.dates.length.toLocaleString("en-IN")} readings, most recent first</div>
+        <div class="modal-table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Level</th></tr></thead>
+            <tbody>${rows || '<tr><td colspan="2">No readings available.</td></tr>'}</tbody>
+          </table>
+        </div>
+      `);
+    }
+
+    function openFuturePredictionsModal(station) {
+      const forecast = DWLR_FORECASTS[station.id];
+
+      if (station.stationType === "dwlr" && forecast && !forecast.insufficient_data) {
+        openModal(`
+          <h3>${station.station} — Future Predictions</h3>
+          <div class="sub">Real Prophet forecast, trained on this station's own near-daily history</div>
+          <div class="modal-chart"><canvas id="modalChartCanvas"></canvas></div>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:10px">${forecast.summary}</p>
+          ${forecast.backtest ? `<p style="font-size:11.5px;color:var(--muted)">Backtested accuracy: MAE ${forecast.backtest.mae}m &middot; RMSE ${forecast.backtest.rmse}m over ${forecast.backtest.n_holdout_readings} held-out readings</p>` : ""}
+        `);
+
+        const labels = [...forecast.historical.dates, ...forecast.forecast.dates];
+        const observed = [...forecast.historical.levels, ...forecast.forecast.dates.map(() => null)];
+        const yhat = [...forecast.historical.levels.map(() => null), ...forecast.forecast.yhat];
+        if (observed.length) yhat[forecast.historical.levels.length - 1] = forecast.historical.levels[forecast.historical.levels.length - 1];
+
+        modalChart = new Chart(document.getElementById("modalChartCanvas"), {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "Observed",
+                data: observed,
+                borderColor: "#007aff",
+                backgroundColor: "rgba(0, 122, 255, 0.08)",
+                fill: true,
+                tension: 0.2,
+                pointRadius: 0,
+                borderWidth: 2
+              },
+              {
+                label: "Prophet forecast",
+                data: yhat,
+                borderColor: "#18b8a2",
+                borderDash: [6, 5],
+                tension: 0.2,
+                pointRadius: 0,
+                borderWidth: 2
+              }
+            ]
+          },
+          options: baseLineOptions()
+        });
+        return;
+      }
+
+      const pilotCount = Object.values(DWLR_FORECASTS).filter(f => !f.insufficient_data).length;
+      openModal(`
+        <h3>${station.station} — Future Predictions</h3>
+        <div class="modal-placeholder">
+          <div class="glyph">🔮</div>
+          <div><b>Coming soon for this station.</b></div>
+          <div>
+            Future Predictions uses a Prophet model trained on near-daily readings — currently live for our
+            ${pilotCount} pilot DWLR stations. Once this station is upgraded to live DWLR monitoring, it will
+            unlock the same real forecasting shown for those stations today.
+          </div>
+        </div>
+      `);
     }
 
     /*
@@ -2652,7 +3189,7 @@
           return `translate(${x},${y})`;
         })
         .style("cursor", "pointer")
-        .on("click", (event, d) => showStation(d));
+        .on("click", (event, d) => openStationMenu(d, event));
 
       groups
         .filter(d => d.primaryStatus === "critical")
@@ -2777,9 +3314,9 @@
         .join("");
 
       document.getElementById("explorePicks").querySelectorAll(".pick").forEach(el => {
-        el.addEventListener("click", () => {
+        el.addEventListener("click", event => {
           const station = stations.find(s => s.id === el.dataset.id);
-          if (station) showStation(station);
+          if (station) openStationMenu(station, event);
         });
       });
     }
@@ -3399,6 +3936,189 @@
     let detectionSpeedRendered = false;
 
     /*
+      District List — a full, filterable/paginated directory of all
+      23,979 stations (the Overview's priority queue only ever shows
+      the top 6). Client-side pagination since rendering all rows at
+      once would be a very large DOM.
+    */
+
+    const DL_PAGE_SIZE = 50;
+    let dlPage = 0;
+    let districtListInited = false;
+
+    function initDistrictList() {
+      if (districtListInited) return;
+      districtListInited = true;
+
+      const stateSel = document.getElementById("dlStateFilter");
+      const distSel = document.getElementById("dlDistrictFilter");
+      const statusSel = document.getElementById("dlStatusFilter");
+
+      [...new Set(stations.map(s => s.state))].sort().forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        stateSel.appendChild(opt);
+      });
+
+      function refreshDistrictOptions() {
+        const stateVal = stateSel.value;
+        distSel.innerHTML = '<option value="all">All Districts</option>';
+        [...new Set(stations.filter(s => stateVal === "all" || s.state === stateVal).map(s => s.district))]
+          .sort()
+          .forEach(name => {
+            const opt = document.createElement("option");
+            opt.value = name;
+            opt.textContent = name;
+            distSel.appendChild(opt);
+          });
+      }
+      refreshDistrictOptions();
+
+      stateSel.addEventListener("change", () => {
+        refreshDistrictOptions();
+        dlPage = 0;
+        renderDistrictList();
+      });
+      distSel.addEventListener("change", () => {
+        dlPage = 0;
+        renderDistrictList();
+      });
+      statusSel.addEventListener("change", () => {
+        dlPage = 0;
+        renderDistrictList();
+      });
+
+      document.getElementById("dlPrevPage").addEventListener("click", () => {
+        if (dlPage > 0) {
+          dlPage--;
+          renderDistrictList();
+        }
+      });
+      document.getElementById("dlNextPage").addEventListener("click", () => {
+        dlPage++;
+        renderDistrictList();
+      });
+
+      renderDistrictList();
+    }
+
+    function renderDistrictList() {
+      const stateVal = document.getElementById("dlStateFilter").value;
+      const distVal = document.getElementById("dlDistrictFilter").value;
+      const statusVal = document.getElementById("dlStatusFilter").value;
+
+      const filtered = stations.filter(
+        s =>
+          (stateVal === "all" || s.state === stateVal) &&
+          (distVal === "all" || s.district === distVal) &&
+          (statusVal === "all" || s.primaryStatus === statusVal)
+      );
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / DL_PAGE_SIZE));
+      dlPage = Math.min(dlPage, totalPages - 1);
+      const pageRows = filtered.slice(dlPage * DL_PAGE_SIZE, (dlPage + 1) * DL_PAGE_SIZE);
+
+      document.getElementById("districtListRows").innerHTML = pageRows
+        .map(s => {
+          const status = statusInfo[s.primaryStatus] || statusInfo.unknown;
+          return `
+            <tr>
+              <td><b>${s.shortCode}</b><br><span style="color:var(--muted);font-size:10.5px">${s.station}</span></td>
+              <td>${s.district}, ${s.state}</td>
+              <td>${s.level.toFixed(2)}</td>
+              <td class="trend-cell ${s.trend > 0 ? "down" : "up"}">${s.trend > 0 ? "+" : ""}${s.trend.toFixed(2)} m/yr</td>
+              <td><span class="badge ${s.primaryStatus}">${status[0]}</span></td>
+              <td><button class="btn small" type="button" data-dl-actions="${s.id}">Actions</button></td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      document.getElementById("dlPageInfo").textContent = filtered.length
+        ? `Showing ${(dlPage * DL_PAGE_SIZE + 1).toLocaleString("en-IN")}–${Math.min((dlPage + 1) * DL_PAGE_SIZE, filtered.length).toLocaleString("en-IN")} of ${filtered.length.toLocaleString("en-IN")} stations`
+        : "No stations match these filters";
+
+      document.getElementById("dlPrevPage").disabled = dlPage === 0;
+      document.getElementById("dlNextPage").disabled = dlPage >= totalPages - 1;
+
+      document.querySelectorAll("[data-dl-actions]").forEach(btn => {
+        btn.addEventListener("click", event => {
+          const station = stations.find(s => s.id === btn.dataset.dlActions);
+          if (station) openStationMenu(station, event);
+        });
+      });
+    }
+
+    /*
+      Data Pipeline — a static walkthrough of the real ETL/model
+      pipeline (see the .py files this dashboard was generated from),
+      with a couple of real numbers pulled from the actual dataset.
+    */
+
+    function renderPipelineSteps() {
+      const el = document.getElementById("pipelineSteps");
+      if (!el || el.dataset.rendered) return;
+      el.dataset.rendered = "1";
+
+      const dwlrCount = stations.filter(s => s.stationType === "dwlr").length;
+      const manualCount = stations.length - dwlrCount;
+      const forecastableCount = Object.values(DWLR_FORECASTS).filter(f => !f.insufficient_data).length;
+
+      const steps = [
+        {
+          file: "data_loader.py",
+          title: "Load & classify",
+          body: `Loads the raw CGWB export, deduplicates same-station-same-day rows, and classifies each of the ${stations.length.toLocaleString("en-IN")} stations as DWLR or manual purely from its own reading pattern (≥300 readings and a ≤10-day median gap) — not a hardcoded list. Result: ${dwlrCount} DWLR, ${manualCount.toLocaleString("en-IN")} manual.`
+        },
+        {
+          file: "sensor_health.py",
+          title: "Sensor health",
+          body: "Flags flatlined/stuck readings, 3-sigma jumps, and abnormally long reporting gaps — per station, from that station's own history. Downstream steps only use readings marked Normal, so a stuck sensor can't be mistaken for a real trend."
+        },
+        {
+          file: "recharge.py",
+          title: "Recharge estimation",
+          body: "Water Table Fluctuation method: recharge = specific yield × rise in water level, summed across all rising episodes in a year. Specific yield defaults per state's dominant aquifer type (alluvial, hard rock, etc.)."
+        },
+        {
+          file: "classifier.py",
+          title: "ML classification",
+          body: "A RandomForestClassifier trained on level, trend, recharge, and season assigns each station's Safe / Semi-critical / Critical / Over-exploited status — validated with cross-validation, a temporal holdout, and a simulated-sensor-noise stress test."
+        },
+        {
+          file: "forecast.py",
+          title: "Forecasting",
+          body: `Prophet models trained per-station on near-daily DWLR history (30-day forecasts, backtested MAE/RMSE) — currently ${forecastableCount} of ${dwlrCount} DWLR stations have enough clean history to forecast — plus separate 6-month state/national forecasts from monthly aggregates.`
+        },
+        {
+          file: "detection_speed.py",
+          title: "Detection speed comparison",
+          body: "Downsamples each DWLR station's real readings to a simulated quarterly cadence and compares how much later manual monitoring would have caught the same critical-threshold crossing — the project's key differentiator."
+        },
+        {
+          file: "export_data.py",
+          title: "Export",
+          body: "Runs every step above once and writes the results as embedded JSON into this dashboard — the only file that touches the page's data, so re-running it after any pipeline change regenerates everything you're looking at."
+        }
+      ];
+
+      el.innerHTML = steps
+        .map(
+          (step, i) => `
+            <div class="pipeline-step">
+              <div class="num">${i + 1}</div>
+              <div>
+                <h4>${step.title} <code>${step.file}</code></h4>
+                <p>${step.body}</p>
+              </div>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    /*
       Data insights charts (Reports view) — status split, depth histogram,
       and top states by station count. All computed live from the real
       embedded dataset, rendered once on first visit to the tab.
@@ -3768,18 +4488,20 @@
     const I18N = {
       en: {
         tagline: "Groundwater intelligence",
-        nav: { overview: "Overview", map: "Explore Map", trends: "Trends & Forecasts", alerts: "Alerts Centre", reports: "Reports", detectionspeed: "Detection Speed", learn: "Learn" },
+        nav: { overview: "Overview", map: "Explore Map", districtlist: "District List", trends: "Trends & Forecasts", alerts: "Alerts Centre", reports: "Reports", detectionspeed: "Detection Speed", learn: "Learn", pipeline: "Data Pipeline" },
         footer: { title: "Public demo mode", body: "Showing real CGWB groundwater level readings (2013\u20132023).", signin: "Sign in for field tools" },
         ai: { badge: "✨ AI Prediction", sub: "Projected groundwater level for the upcoming months" },
         lang: { choose: "Choose language" },
         views: {
           overview: { crumb: "HydroTrack / Public groundwater dashboard", title: "Sense today,<br />secure tomorrow." },
           map: { crumb: "HydroTrack / Explore Map", title: "Every station,<br />on the map." },
+          districtlist: { crumb: "HydroTrack / District List", title: "Browse local<br />sensor data." },
           trends: { crumb: "HydroTrack / Trends & Forecasts", title: "Where levels<br />are headed." },
           alerts: { crumb: "HydroTrack / Alerts Centre", title: "Signals that<br />need attention." },
           reports: { crumb: "HydroTrack / Reports", title: "Reports &<br />exports." },
           detectionspeed: { crumb: "HydroTrack / Detection Speed", title: "How much sooner<br />DWLR catches it." },
-          learn: { crumb: "HydroTrack / Learn", title: "Understanding<br />groundwater." }
+          learn: { crumb: "HydroTrack / Learn", title: "Understanding<br />groundwater." },
+          pipeline: { crumb: "HydroTrack / Data Pipeline", title: "How the numbers<br />get here." }
         }
       },
       hi: {
@@ -4127,6 +4849,8 @@
         detectionSpeedRendered = true;
         renderDetectionSpeedChart(0);
       }
+      if (name === "districtlist") initDistrictList();
+      if (name === "pipeline") renderPipelineSteps();
     }
 
     document.getElementById("nav").addEventListener("click", event => {
@@ -4144,6 +4868,7 @@
 
     document.getElementById("theme").addEventListener("click", () => {
       document.body.classList.toggle("dark");
+      document.getElementById("theme").textContent = document.body.classList.contains("dark") ? "🌙" : "☀️";
 
       [levelChart, trendChart, districtChart, statusDoughnutChart, depthHistogramChart, stateCountChartInst, basinRiskChart, readingsYearChart, detectionSpeedChart].forEach(chart => {
         if (!chart) return;

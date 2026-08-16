@@ -37,6 +37,59 @@ HEALTH_STATUS_SLUG = {
     "Offline": "offline",
 }
 
+# Short display codes (state abbreviation + sequential number), since
+# the internal station_id (name|district|state composite key) is too
+# long to show as a "station code" in tables/popups. These aren't
+# official CGWB codes — just a stable, readable identifier generated
+# from the data.
+STATE_CODES = {
+    "Andaman And Nicobar Islands": "AN",
+    "Andhra Pradesh": "AP",
+    "Arunachal Pradesh": "AR",
+    "Assam": "AS",
+    "Bihar": "BR",
+    "Chandigarh": "CH",
+    "Chhattisgarh": "CG",
+    "Delhi": "DL",
+    "Goa": "GA",
+    "Gujarat": "GJ",
+    "Haryana": "HR",
+    "Himachal Pradesh": "HP",
+    "Jammu And Kashmir": "JK",
+    "Jharkhand": "JH",
+    "Karnataka": "KA",
+    "Kerala": "KL",
+    "Madhya Pradesh": "MP",
+    "Maharashtra": "MH",
+    "Manipur": "MN",
+    "Meghalaya": "ML",
+    "Nagaland": "NL",
+    "Odisha": "OD",
+    "Puducherry": "PY",
+    "Punjab": "PB",
+    "Rajasthan": "RJ",
+    "Tamil Nadu": "TN",
+    "Telangana": "TS",
+    "The Dadra And Nagar Haveli And Daman And Diu": "DN",
+    "Tripura": "TR",
+    "Uttar Pradesh": "UP",
+    "Uttarakhand": "UK",
+    "West Bengal": "WB",
+}
+
+
+def assign_short_codes(master: pd.DataFrame) -> pd.Series:
+    """One short code per station_id, stable across re-runs (sorted by
+    station_id before numbering, not by any volatile ordering)."""
+    codes = pd.Series(index=master["station_id"], dtype=object)
+    ordered = master.sort_values("station_id")
+    counters = {}
+    for state, station_id in zip(ordered["state_name"], ordered["station_id"]):
+        prefix = STATE_CODES.get(state, "XX")
+        counters[prefix] = counters.get(prefix, 0) + 1
+        codes[station_id] = f"{prefix}-{counters[prefix]:04d}"
+    return codes.reindex(master["station_id"]).values
+
 
 def build_station_master(stations: pd.DataFrame, health: pd.DataFrame, latest: pd.DataFrame, readings: pd.DataFrame) -> pd.DataFrame:
     """One row per station with everything the dashboard needs. Level/
@@ -89,9 +142,26 @@ def to_station_rows(master: pd.DataFrame) -> list:
                 r["basin"] if pd.notna(r["basin"]) else "",
                 "dwlr" if r["is_high_freq"] else "manual",
                 health_status,
+                r["short_code"],
             ]
         )
     return rows
+
+
+def build_station_history(clean_readings: pd.DataFrame) -> dict:
+    """Every sensor-health-approved reading, per station — powers the
+    Live Graph / Historical Data actions for ANY station (not just the
+    22 DWLR ones the Prophet forecasts cover). Real data throughout:
+    dense for DWLR stations, sparse (quarterly, a couple dozen points)
+    for manual ones — shown as such, not padded or faked."""
+    history = {}
+    for station_id, g in clean_readings.groupby("station_id"):
+        g = g.sort_values("date")
+        history[station_id] = {
+            "dates": g["date"].dt.strftime("%Y-%m-%d").tolist(),
+            "levels": g["currentlevel"].round(3).tolist(),
+        }
+    return history
 
 
 def build_series(clean_readings: pd.DataFrame) -> tuple[dict, dict]:
@@ -177,8 +247,12 @@ def run_export() -> None:
 
     print("Building station master table...")
     master = build_station_master(stations, health, latest, readings)
+    master["short_code"] = assign_short_codes(master)
     station_rows = to_station_rows(master)
     state_series, national_series = build_series(clean)
+
+    print("Building per-station history (Live Graph / Historical Data)...")
+    station_history = build_station_history(clean)
 
     blocks = {
         "station-data": station_rows,
@@ -188,6 +262,7 @@ def run_export() -> None:
         "detection-speed-data": detection_speed,
         "alert-example-data": alert_example,
         "state-forecast-data": state_forecasts,
+        "station-history-data": station_history,
     }
 
     print(f"Reading template: {TEMPLATE_PATH}")
