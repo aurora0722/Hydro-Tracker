@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+
+# Raw CGWB export — not redistributed here (license/size); cgwb_clean.csv
+# is the processed dataset checked in instead, and regenerates from this
+# raw file via data_loader.load_and_prepare(force_reload=True) if you have
+# your own copy.
+cgwb-changes-in-depth-to-water-level*.csv
