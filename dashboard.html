@@ -1272,7 +1272,7 @@
       opacity: 0.85;
     }
 
-    /* Station action menu (View Live Graph / Historical Data / Future
+    /* Station action menu (Reading History / Historical Data / Future
        Predictions) — a small floating card near wherever the station
        was clicked (a map marker or a District List row). */
 
@@ -1325,6 +1325,16 @@
     .station-menu button:hover {
       background: rgba(0, 122, 255, 0.08);
       color: var(--blue);
+    }
+
+    .station-menu button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .station-menu button:disabled:hover {
+      background: transparent;
+      color: var(--ink-soft);
     }
 
     /* Modal (Live Graph / Historical Data / Future Predictions content) */
@@ -2547,7 +2557,7 @@
 
   <div class="station-menu" id="stationMenu">
     <div class="station-menu-title" id="stationMenuTitle"></div>
-    <button type="button" data-action="graph">📊 View Live Graph</button>
+    <button type="button" data-action="graph">📊 Reading History</button>
     <button type="button" data-action="history">📄 Historical Data</button>
     <button type="button" data-action="forecast">🔮 Future Predictions</button>
   </div>
@@ -2816,7 +2826,7 @@
     /*
       Station action menu — a small floating card near wherever the
       station was clicked (map marker or District List row), offering
-      View Live Graph / Historical Data / Future Predictions. Replaces
+      Reading History / Historical Data / Future Predictions. Replaces
       the older single-toast popup with something that actually lets
       you drill into a station's real data.
     */
@@ -2824,12 +2834,24 @@
     let menuStation = null;
     let modalChart = null;
 
+    function stationIsForecastable(station) {
+      const forecast = DWLR_FORECASTS[station.id];
+      return station.stationType === "dwlr" && !!forecast && !forecast.insufficient_data;
+    }
+
     function openStationMenu(station, event) {
       event.stopPropagation();
       menuStation = station;
 
       const menu = document.getElementById("stationMenu");
       document.getElementById("stationMenuTitle").textContent = `${station.station} (${station.shortCode})`;
+
+      const forecastBtn = menu.querySelector('button[data-action="forecast"]');
+      const forecastable = stationIsForecastable(station);
+      forecastBtn.disabled = !forecastable;
+      forecastBtn.title = forecastable
+        ? ""
+        : "Future Predictions is only available for DWLR pilot stations with enough near-daily history — not this station yet.";
 
       const x = Math.min(event.clientX, window.innerWidth - 236);
       const y = Math.min(event.clientY, window.innerHeight - 170);
@@ -2859,7 +2881,7 @@
     });
 
     /*
-      Modal (Live Graph / Historical Data / Future Predictions content)
+      Modal (Reading History / Historical Data / Future Predictions content)
     */
 
     function openModal(html) {
@@ -2886,11 +2908,13 @@
 
     function openLiveGraphModal(station) {
       const hist = STATION_HISTORY[station.id] || { dates: [], levels: [] };
+      const isSparse = station.stationType !== "dwlr" && hist.dates.length < 60;
 
       openModal(`
-        <h3>${station.station}</h3>
+        <h3>${station.station} — Reading History</h3>
         <div class="sub">${station.district}, ${station.state} · ${station.shortCode} · ${stationTypeLabel(station)} · ${hist.dates.length.toLocaleString("en-IN")} sensor-approved readings</div>
         <div class="modal-chart"><canvas id="modalChartCanvas"></canvas></div>
+        ${isSparse ? `<p style="font-size:11.5px;color:var(--muted);margin-top:10px">Each point is a real sensor-approved reading. This is a manual station read periodically rather than daily, so points are spaced evenly here but the real gaps between site visits can be months — see Historical Data for the actual dates.</p>` : ""}
       `);
 
       if (!hist.dates.length) {
